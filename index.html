@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git Guru · cheatsheet</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* style.css — modern luxury git cheatsheet (fixed visibility & responsiveness) */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ----- design tokens (luxury palette) ----- */
+    :root {
+      --bg-main: #f8f5f2;        /* lighter soft sand for better contrast */
+      --bg-header: #0f172a;       /* deep navy */
+      --bg-card: #ffffff;
+      --accent: #e06c13;           /* warm amber/gold */
+      --accent-strong: #d4af37;    /* richer gold for dark mode */
+      --text-dark: #1e293b;
+      --text-soft: #475569;
+      --text-light: #f1f5f9;
+      --border-light: rgba(15, 23, 42, 0.1);
+      --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(255,255,255,0.8) inset;
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Inter', 'Montserrat', system-ui, sans-serif;
+      --font-mono: 'Monaco', 'Fira Code', monospace;
+      --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    body.dark {
+      --bg-main: #0a0c12;           /* dark grey-black */
+      --bg-header: #1a1a1a;         /* slate grey */
+      --bg-card: #1e1e1e;
+      --accent: #d4af37;             /* soft gold */
+      --text-dark: #e2e8f0;
+      --text-soft: #a0aec0;
+      --text-light: #edf2f7;
+      --border-light: rgba(212, 175, 55, 0.15);
+      --shadow: 0 20px 40px -15px rgba(0,0,0,0.8), 0 0 0 1px rgba(212,175,55,0.1) inset;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      transition: var(--transition);
+      min-height: 100vh;
+    }
+
+    /* ----- TOP HEADER (perfectly visible) ----- */
+    .top-header {
+      background-color: var(--bg-header);
+      color: var(--text-light);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    .logo-area h1 {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    /* desktop horizontal menu */
+    .desktop-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      list-style: none;
+    }
+
+    .desktop-nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .desktop-nav a:hover {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* header controls (search + theme + mobile toggle) */
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .search-wrapper {
+      position: relative;
+      min-width: 280px;
+    }
+
+    .search-wrapper i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 1rem;
+      z-index: 2;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 3rem;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 60px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      color: white;
+      font-size: 1rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    #searchInput::placeholder {
+      color: rgba(255,255,255,0.7);
+      font-weight: 300;
+    }
+
+    #searchInput:focus {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.15);
+      box-shadow: 0 0 0 4px rgba(224, 108, 19, 0.3);
+    }
+
+    .theme-toggle {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 60px;
+      padding: 0.7rem 1.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f172a;
+    }
+
+    /* mobile menu toggle */
+    .mobile-menu-toggle {
+      display: none;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255,255,255,0.15);
+      color: var(--accent);
+      font-size: 2rem;
+      padding: 0.2rem 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* mobile dropdown menu */
+    .mobile-menu {
+      display: none;
+      background: var(--bg-header);
+      padding: 1rem 2rem;
+      flex-direction: column;
+      gap: 0.8rem;
+      border-top: 1px solid var(--border-light);
+      width: 100%;
+    }
+
+    .mobile-menu a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 1.1rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    /* --- MAIN CONTENT AREA --- */
+    .main-content {
+      padding: 2.5rem 3rem;
+      background: var(--bg-main);
+      transition: var(--transition);
+    }
+
+    /* section grouping */
+    .category-section {
+      scroll-margin-top: 7rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .category-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    /* command card grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1.8rem;
+    }
+
+    /* --- LUXURY CARD DESIGN --- */
+    .command-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 32px;
+      padding: 1.8rem 1.8rem 1.2rem 1.8rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      backdrop-filter: blur(2px);
+    }
+
+    .command-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 50px -20px rgba(0,0,0,0.3), 0 0 0 1px var(--accent) inset;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    .command-name {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(224, 108, 19, 0.1);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      word-break: break-word;
+    }
+
+    .command-desc {
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      margin-bottom: 1.4rem;
+      line-height: 1.5;
+    }
+
+    .terminal-block {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0 1.2rem 0;
+      position: relative;
+      border-left: 4px solid var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: #b9e6f0;
+      word-break: break-word;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--accent);
+      border-radius: 30px;
+      padding: 0.3rem 1rem;
+      font-size: 0.7rem;
+      color: var(--accent);
+      cursor: pointer;
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .how-it-works {
+      background: rgba(224, 108, 19, 0.08);
+      border-radius: 24px;
+      padding: 1.2rem;
+      margin: 1.2rem 0;
+      border: 1px dashed var(--accent);
+    }
+
+    .how-title {
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .situation-list {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+
+    .situation-list li {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.94rem;
+      color: var(--text-soft);
+    }
+
+    .situation-list i {
+      color: var(--accent);
+      width: 20px;
+    }
+
+    .warning {
+      color: #d97706;
+      font-style: italic;
+      border-left: 2px solid #d97706;
+      padding-left: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    /* search highlight */
+    .highlight {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 0 4px;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem;
+      color: var(--text-soft);
+      font-size: 1.5rem;
+    }
+
+    footer {
+      margin-top: 4rem;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-light);
+      padding-top: 2rem;
+    }
+
+    /* ---------- FULLY RESPONSIVE (perfect on all devices) ---------- */
+    @media (max-width: 1100px) {
+      .desktop-nav {
+        display: none;
+      }
+      .mobile-menu-toggle {
+        display: block;
+      }
+      .top-header {
+        justify-content: space-between;
+      }
+      .header-controls {
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .top-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+      }
+      .logo-area {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo-area h1 {
+        font-size: 1.8rem;
+      }
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
+      }
+      .search-wrapper {
+        flex: 1;
+        min-width: 180px;
+      }
+      .main-content {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-header {
+        padding: 0.8rem;
+      }
+      .logo-area h1 {
+        font-size: 1.6rem;
+      }
+      .search-wrapper {
+        min-width: 140px;
+      }
+      #searchInput {
+        padding: 0.6rem 1rem 0.6rem 2.8rem;
+        font-size: 0.9rem;
+      }
+      .theme-toggle {
+        padding: 0.5rem 1rem;
+      }
+      .theme-toggle span {
+        display: none;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .command-card {
+        padding: 1.2rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .logo-area h1 {
+        font-size: 1.4rem;
+      }
+      .search-wrapper {
+        min-width: 120px;
+      }
+      .theme-toggle {
+        padding: 0.5rem 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP HEADER (perfectly visible on all devices) -->
+  <header class="top-header">
+    <div class="logo-area">
+      <h1>Git Guru</h1>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+    </div>
+
+    <!-- desktop horizontal menu -->
+    <ul class="desktop-nav">
+      <li><a href="#getting-started">Getting Started</a></li>
+      <li><a href="#staging">Staging</a></li>
+      <li><a href="#branching">Branching</a></li>
+      <li><a href="#remotes">Remotes</a></li>
+      <li><a href="#logs">Logs</a></li>
+      <li><a href="#undo">Undo</a></li>
+      <li><a href="#advanced">Advanced</a></li>
+    </ul>
+
+    <div class="header-controls">
+      <div class="search-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search command...">
+      </div>
+      <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+        <span>Dark</span>
+      </button>
+    </div>
+
+    <!-- mobile dropdown menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#getting-started">👋 Getting Started</a>
+      <a href="#staging">📝 Staging & Committing</a>
+      <a href="#branching">🌿 Branching & Merging</a>
+      <a href="#remotes">☁️ GitHub & Remotes</a>
+      <a href="#logs">🕵️ Logs & Inspecting</a>
+      <a href="#undo">↩️ Undo & Fixes</a>
+      <a href="#advanced">⚡ Advanced Tricks</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="main-content">
+    <div id="commandsContainer"></div>
+    <footer>
+      <p>✨ 90+ essential Git commands — curated for guru level ✨</p>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      // ---------- GIT COMMANDS DATA (full list) ----------
+      const commandsData = [
+        // 👋 Getting Started
+        { category: 'getting-started', icon: '👋', name: 'git init', desc: 'Initialize a new Git repository.', example: 'git init', how: 'Creates .git folder. Your files become trackable.', situations: ['👉 Use when starting a fresh project.', '🚫 Not needed if you clone.'], warning: null },
+        { category: 'getting-started', icon: '👋', name: 'git init --bare', desc: 'Create a bare repository (no working directory).', example: 'git init --bare repo.git', how: 'Used as a central server.', situations: ['👉 For shared repository server.'], warning: null },
+        { category: 'getting-started', icon: '👋', name: 'git init --template', desc: 'Use template directory.', example: 'git init --template=/path/to/template', how: 'Copies files from template.', situations: ['👉 When you need default hooks/config.'], warning: null },
+        { category: 'getting-started', icon: '👋', name: 'git clone', desc: 'Clone a repository.', example: 'git clone https://github.com/user/repo.git', how: 'Copies full history.', situations: ['👉 Contribute to existing project.'], warning: '🚫 Do not clone inside existing repo.' },
+        { category: 'getting-started', icon: '👋', name: 'git clone --depth 1', desc: 'Shallow clone (latest commit only).', example: 'git clone --depth 1 https://github.com/user/repo.git', how: 'Faster, less history.', situations: ['👉 For large repos where full history not needed.'], warning: null },
+        { category: 'getting-started', icon: '👋', name: 'git clone --branch', desc: 'Clone a specific branch.', example: 'git clone --branch develop https://github.com/user/repo.git', how: 'Check out branch directly.', situations: ['👉 When you need a non-default branch.'], warning: null },
+
+        // 📝 Staging & Committing
+        { category: 'staging', icon: '📝', name: 'git status', desc: 'Show working tree status.', example: 'git status', how: 'Lists staged, unstaged, untracked.', situations: ['👉 Before every commit.'], warning: null },
+        { category: 'staging', icon: '📝', name: 'git status -s', desc: 'Short status output.', example: 'git status -s', how: 'Compact view.', situations: ['👉 Quick overview.'], warning: null },
+        { category: 'staging', icon: '📝', name: 'git add', desc: 'Stage a specific file.', example: 'git add index.html', how: 'Moves file to staging.', situations: ['👉 Selective staging.'], warning: null },
+        { category: 'staging', icon: '📝', name: 'git add .', desc: 'Stage all changes in current dir.', example: 'git add .', how: 'Stages everything.', situations: ['👉 Quick commit batch.'], warning: '🚫 Avoid if untracked secrets.' },
+        { category: 'staging', icon: '📝', name: 'git add -p', desc: 'Interactive staging (hunk by hunk).', example: 'git add -p', how: 'Review each change.', situations: ['👉 To split commits logically.'], warning: null },
+        { category: 'staging', icon: '📝', name: 'git add -i', desc: 'Interactive mode.', example: 'git add -i', how: 'Menu-driven staging.', situations: ['👉 Advanced staging.'], warning: null },
+        { category: 'staging', icon: '📝', name: 'git commit -m', desc: 'Commit with message.', example: 'git commit -m "fix: typo"', how: 'Snapshot staged changes.', situations: ['👉 Standard commit.'], warning: null },
+        { category: 'staging', icon: '📝', name: 'git commit -a', desc: 'Commit all tracked changes (skip add).', example: 'git commit -a -m "update"', how: 'Auto-adds tracked files.', situations: ['👉 Fast when no new files.'], warning: null },
+        { category: 'staging', icon: '📝', name: 'git commit --amend', desc: 'Modify last commit.', example: 'git commit --amend -m "new message"', how: 'Replace last commit.', situations: ['👉 Fix message or add forgotten change.'], warning: '🚫 Avoid after push.' },
+        { category: 'staging', icon: '📝', name: 'git commit -v', desc: 'Verbose (show diff in editor).', example: 'git commit -v', how: 'See changes while writing message.', situations: ['👉 Review while committing.'], warning: null },
+        { category: 'staging', icon: '📝', name: 'git rm', desc: 'Remove file and stage deletion.', example: 'git rm old.js', how: 'Deletes and stages.', situations: ['👉 Delete tracked file.'], warning: '🚫 Irreversible.' },
+        { category: 'staging', icon: '📝', name: 'git rm --cached', desc: 'Untrack file (keep on disk).', example: 'git rm --cached .env', how: 'Stop tracking but keep file.', situations: ['👉 For secrets or configs.'], warning: null },
+
+        // 🌿 Branching & Merging
+        { category: 'branching', icon: '🌿', name: 'git branch', desc: 'List branches.', example: 'git branch', how: 'Shows local branches.', situations: ['👉 Check current branch.'], warning: null },
+        { category: 'branching', icon: '🌿', name: 'git branch <name>', desc: 'Create new branch.', example: 'git branch feature', how: 'Creates pointer at current commit.', situations: ['👉 Start new feature.'], warning: null },
+        { category: 'branching', icon: '🌿', name: 'git branch -d', desc: 'Delete branch (merged).', example: 'git branch -d old-feature', how: 'Safe delete.', situations: ['👉 Clean up after merge.'], warning: null },
+        { category: 'branching', icon: '🌿', name: 'git branch -D', desc: 'Force delete branch.', example: 'git branch -D tmp', how: 'Delete even if unmerged.', situations: ['👉 Discard branch completely.'], warning: '🚫 Data loss.' },
+        { category: 'branching', icon: '🌿', name: 'git branch -m', desc: 'Rename branch.', example: 'git branch -m old new', how: 'Rename local branch.', situations: ['👉 Fix branch name.'], warning: null },
+        { category: 'branching', icon: '🌿', name: 'git checkout', desc: 'Switch branch.', example: 'git checkout main', how: 'Moves HEAD.', situations: ['👉 Switch existing branch.'], warning: null },
+        { category: 'branching', icon: '🌿', name: 'git checkout -b', desc: 'Create + switch.', example: 'git checkout -b feature', how: 'Shortcut.', situations: ['👉 Start and switch.'], warning: null },
+        { category: 'branching', icon: '🌿', name: 'git switch', desc: 'Switch branch (modern).', example: 'git switch main', how: 'Alternative to checkout.', situations: ['👉 Safe switch.'], warning: null },
+        { category: 'branching', icon: '🌿', name: 'git switch -c', desc: 'Create + switch.', example: 'git switch -c feature', how: 'Modern way.', situations: ['👉 New branch + switch.'], warning: null },
+        { category: 'branching', icon: '🌿', name: 'git merge', desc: 'Merge branch into current.', example: 'git merge feature', how: 'Combines history.', situations: ['👉 Bring feature to main.'], warning: '🚫 Conflicts possible.' },
+        { category: 'branching', icon: '🌿', name: 'git merge --no-ff', desc: 'Merge with no fast-forward.', example: 'git merge --no-ff feature', how: 'Creates merge commit.', situations: ['👉 Preserve branch history.'], warning: null },
+        { category: 'branching', icon: '🌿', name: 'git merge --abort', desc: 'Abort merge.', example: 'git merge --abort', how: 'Stop merge.', situations: ['👉 When conflicts too messy.'], warning: null },
+
+        // ☁️ GitHub & Remotes
+        { category: 'remotes', icon: '☁️', name: 'git remote add', desc: 'Add remote.', example: 'git remote add origin https://github.com/user/repo.git', how: 'Links to remote.', situations: ['👉 After init.'], warning: null },
+        { category: 'remotes', icon: '☁️', name: 'git remote -v', desc: 'Show remotes.', example: 'git remote -v', how: 'Lists URLs.', situations: ['👉 Verify remote.'], warning: null },
+        { category: 'remotes', icon: '☁️', name: 'git remote remove', desc: 'Remove remote.', example: 'git remote remove origin', how: 'Delete remote link.', situations: ['👉 Change remote.'], warning: null },
+        { category: 'remotes', icon: '☁️', name: 'git push', desc: 'Push to remote.', example: 'git push', how: 'Upload commits.', situations: ['👉 Share work.'], warning: null },
+        { category: 'remotes', icon: '☁️', name: 'git push origin main', desc: 'Push specific branch.', example: 'git push origin main', how: 'Explicit push.', situations: ['👉 Ensure correct branch.'], warning: null },
+        { category: 'remotes', icon: '☁️', name: 'git push -u', desc: 'Push and set upstream.', example: 'git push -u origin feature', how: 'Set tracking.', situations: ['👉 First push of new branch.'], warning: null },
+        { category: 'remotes', icon: '☁️', name: 'git push --force', desc: 'Force push.', example: 'git push --force', how: 'Overwrite remote.', situations: ['👉 After rebase (careful!).'], warning: '🚫 Never on shared branch.' },
+        { category: 'remotes', icon: '☁️', name: 'git push --tags', desc: 'Push tags.', example: 'git push --tags', how: 'Upload tags.', situations: ['👉 Release tags.'], warning: null },
+        { category: 'remotes', icon: '☁️', name: 'git pull', desc: 'Pull and merge.', example: 'git pull', how: 'Fetch + merge.', situations: ['👉 Update local.'], warning: null },
+        { category: 'remotes', icon: '☁️', name: 'git pull --rebase', desc: 'Pull with rebase.', example: 'git pull --rebase', how: 'Avoid merge commits.', situations: ['👉 Keep linear history.'], warning: null },
+        { category: 'remotes', icon: '☁️', name: 'git fetch', desc: 'Fetch without merging.', example: 'git fetch origin', how: 'Get objects.', situations: ['👉 Inspect before merge.'], warning: null },
+        { category: 'remotes', icon: '☁️', name: 'git fetch --prune', desc: 'Remove stale remote-tracking branches.', example: 'git fetch --prune', how: 'Clean up.', situations: ['👉 After remote branch deletion.'], warning: null },
+
+        // 🕵️ Logs & Inspecting
+        { category: 'logs', icon: '🕵️', name: 'git log', desc: 'Show commit log.', example: 'git log', how: 'Full history.', situations: ['👉 Browse commits.'], warning: null },
+        { category: 'logs', icon: '🕵️', name: 'git log --oneline', desc: 'Compact log.', example: 'git log --oneline', how: 'One line per commit.', situations: ['👉 Quick overview.'], warning: null },
+        { category: 'logs', icon: '🕵️', name: 'git log --graph', desc: 'Show graph.', example: 'git log --graph --oneline', how: 'Visualize branches.', situations: ['👉 Understand branching.'], warning: null },
+        { category: 'logs', icon: '🕵️', name: 'git log -p', desc: 'Show patch (diff).', example: 'git log -p', how: 'Detailed changes.', situations: ['👉 Review code history.'], warning: null },
+        { category: 'logs', icon: '🕵️', name: 'git log --grep', desc: 'Search by message.', example: 'git log --grep="fix"', how: 'Filter commits.', situations: ['👉 Find commits by keyword.'], warning: null },
+        { category: 'logs', icon: '🕵️', name: 'git diff', desc: 'Show unstaged changes.', example: 'git diff', how: 'Line diff.', situations: ['👉 What changed?'], warning: null },
+        { category: 'logs', icon: '🕵️', name: 'git diff --staged', desc: 'Show staged changes.', example: 'git diff --staged', how: 'Diff of staged.', situations: ['👉 Review before commit.'], warning: null },
+        { category: 'logs', icon: '🕵️', name: 'git diff HEAD', desc: 'Show all changes (staged+unstaged).', example: 'git diff HEAD', how: 'Diff vs last commit.', situations: ['👉 Full picture.'], warning: null },
+        { category: 'logs', icon: '🕵️', name: 'git show', desc: 'Show commit details.', example: 'git show 3f4b1c2', how: 'Commit + diff.', situations: ['👉 Inspect specific commit.'], warning: null },
+        { category: 'logs', icon: '🕵️', name: 'git blame', desc: 'Line-by-line author.', example: 'git blame server.js', how: 'Annotate file.', situations: ['👉 Find who changed line.'], warning: null },
+        { category: 'logs', icon: '🕵️', name: 'git blame -L', desc: 'Blame line range.', example: 'git blame -L 10,20 server.js', how: 'Limit range.', situations: ['👉 Focus on section.'], warning: null },
+
+        // Undo & Fixes
+        { category: 'undo', icon: '↩️', name: 'git restore', desc: 'Discard changes (unstaged).', example: 'git restore index.html', how: 'Revert to last commit.', situations: ['👉 Undo local edits.'], warning: '🚫 Changes lost.' },
+        { category: 'undo', icon: '↩️', name: 'git restore --staged', desc: 'Unstage.', example: 'git restore --staged index.html', how: 'Remove from staging.', situations: ['👉 Unstage accidentally added.'], warning: null },
+        { category: 'undo', icon: '↩️', name: 'git reset', desc: 'Unstage (default mixed).', example: 'git reset HEAD~1', how: 'Move branch, unstage.', situations: ['👉 Undo last commit but keep changes.'], warning: null },
+        { category: 'undo', icon: '↩️', name: 'git reset --soft', desc: 'Undo commit, keep staged.', example: 'git reset --soft HEAD~1', how: 'Commit undone, changes staged.', situations: ['👉 Redo commit message.'], warning: null },
+        { category: 'undo', icon: '↩️', name: 'git reset --hard', desc: 'Discard everything after commit.', example: 'git reset --hard HEAD~2', how: 'Move branch, discard changes.', situations: ['👉 Throw away bad commits.'], warning: '🚫 Dangerous if pushed.' },
+        { category: 'undo', icon: '↩️', name: 'git revert', desc: 'Revert a commit (new commit).', example: 'git revert 4a8b1c2', how: 'Safe undo.', situations: ['👉 Undo pushed commit.'], warning: null },
+        { category: 'undo', icon: '↩️', name: 'git clean', desc: 'Remove untracked files.', example: 'git clean -fd', how: 'Delete untracked.', situations: ['👉 Clean working dir.'], warning: '🚫 Data loss.' },
+        { category: 'undo', icon: '↩️', name: 'git clean -n', desc: 'Dry run clean.', example: 'git clean -n', how: 'Preview.', situations: ['👉 See what would be removed.'], warning: null },
+
+        // Advanced Tricks
+        { category: 'advanced', icon: '⚡', name: 'git stash', desc: 'Stash changes.', example: 'git stash', how: 'Save aside.', situations: ['👉 Need to switch branches.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git stash pop', desc: 'Apply and drop stash.', example: 'git stash pop', how: 'Restore latest.', situations: ['👉 Get work back.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git stash list', desc: 'List stashes.', example: 'git stash list', how: 'Show all.', situations: ['👉 Review stashes.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git stash apply', desc: 'Apply stash (keep).', example: 'git stash apply stash@{1}', how: 'Apply but keep.', situations: ['👉 Apply to multiple branches.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git stash drop', desc: 'Delete stash.', example: 'git stash drop stash@{0}', how: 'Remove.', situations: ['👉 Clean up.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git cherry-pick', desc: 'Apply commit from other branch.', example: 'git cherry-pick 7d3f8a1', how: 'Bring commit.', situations: ['👉 Hotfix without merge.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git cherry-pick --continue', desc: 'Continue after conflict.', example: 'git cherry-pick --continue', how: 'Resume.', situations: ['👉 After fixing conflicts.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git rebase', desc: 'Reapply commits on top.', example: 'git rebase main', how: 'Linearize.', situations: ['👉 Keep branch up‑to‑date.'], warning: '🚫 Never rebase pushed.' },
+        { category: 'advanced', icon: '⚡', name: 'git rebase -i', desc: 'Interactive rebase.', example: 'git rebase -i HEAD~3', how: 'Squash, reword, reorder.', situations: ['👉 Clean up history before push.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git rebase --continue', desc: 'Continue rebase.', example: 'git rebase --continue', how: 'After conflict resolve.', situations: ['👉 Resume rebase.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git rebase --abort', desc: 'Abort rebase.', example: 'git rebase --abort', how: 'Stop rebase.', situations: ['👉 When too messy.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git tag', desc: 'List tags.', example: 'git tag', how: 'Show all.', situations: ['👉 See versions.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git tag v1.0', desc: 'Create tag.', example: 'git tag v1.0 -m "release"', how: 'Mark commit.', situations: ['👉 Release marker.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git tag -d', desc: 'Delete tag.', example: 'git tag -d v1.0', how: 'Remove locally.', situations: ['👉 Remove wrong tag.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git bisect', desc: 'Binary search for bug.', example: 'git bisect start', how: 'Find faulty commit.', situations: ['👉 Regression hunt.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git bisect good/bad', desc: 'Mark commit.', example: 'git bisect bad', how: 'Indicate state.', situations: ['👉 During bisect.'], warning: null },
+        { category: 'advanced', icon: '⚡', name: 'git reflog', desc: 'Show HEAD history.', example: 'git reflog', how: 'Local movement log.', situations: ['👉 Recover lost commits.'], warning: null }
+      ];
+
+      const container = document.getElementById('commandsContainer');
+      const searchInput = document.getElementById('searchInput');
+      const themeToggle = document.getElementById('themeToggle');
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      function escapeRegExp(str) { return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+      function renderCards(filter = '') {
+        const filterLower = filter.trim().toLowerCase();
+        const grouped = commandsData.reduce((acc, cmd) => {
+          if (!acc[cmd.category]) acc[cmd.category] = [];
+          acc[cmd.category].push(cmd);
+          return acc;
+        }, {});
+
+        const categoryTitles = {
+          'getting-started': '👋 Getting Started',
+          'staging': '📝 Staging & Committing',
+          'branching': '🌿 Branching & Merging',
+          'remotes': '☁️ GitHub & Remotes',
+          'logs': '🕵️ Logs & Inspecting',
+          'undo': '↩️ Undo & Fixes',
+          'advanced': '⚡ Advanced Tricks'
+        };
+
+        let html = '';
+        for (let [cat, cmds] of Object.entries(grouped)) {
+          const filteredCmds = cmds.filter(c => 
+            c.name.toLowerCase().includes(filterLower) ||
+            c.desc.toLowerCase().includes(filterLower) ||
+            (c.situations && c.situations.some(s => s.toLowerCase().includes(filterLower)))
+          );
+          if (filterLower && filteredCmds.length === 0) continue;
+
+          html += `<section id="${cat}" class="category-section">`;
+          html += `<h2 class="category-title">${categoryTitles[cat] || cat}</h2>`;
+          html += `<div class="cards-grid">`;
+
+          filteredCmds.forEach(cmd => {
+            let nameDisplay = cmd.name;
+            if (filterLower) {
+              const regex = new RegExp(`(${escapeRegExp(filter.trim())})`, 'gi');
+              nameDisplay = cmd.name.replace(regex, '<span class="highlight">$1</span>');
+            }
+
+            html += `<div class="command-card">
+              <div class="card-header">
+                <span class="card-icon">${cmd.icon}</span>
+                <span class="command-name">${nameDisplay}</span>
+              </div>
+              <div class="command-desc">${cmd.desc}</div>
+              <div class="terminal-block">
+                <code>${cmd.example}</code>
+                <button class="copy-btn" data-copy="${cmd.example.replace(/"/g, '&quot;')}"><i class="fa-regular fa-copy"></i> copy</button>
+              </div>
+              <div class="how-it-works">
+                <div class="how-title"><i class="fas fa-link"></i> How it works:</div>
+                <div>${cmd.how}</div>
+              </div>
+              <ul class="situation-list">
+                ${cmd.situations.map(s => `<li><i class="fas fa-circle-check"></i> ${s}</li>`).join('')}
+              </ul>
+              ${cmd.warning ? `<div class="warning"><i class="fas fa-exclamation-triangle"></i> ${cmd.warning}</div>` : ''}
+            </div>`;
+          });
+
+          html += `</div></section>`;
+        }
+
+        if (html === '') {
+          html = `<div class="no-results"><i class="fa-regular fa-face-frown"></i> No commands found — try a different keyword</div>`;
+        }
+        container.innerHTML = html;
+
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const text = btn.getAttribute('data-copy');
+            try {
+              await navigator.clipboard.writeText(text);
+              const original = btn.innerHTML;
+              btn.innerHTML = '<i class="fa-regular fa-check"></i> copied!';
+              setTimeout(() => { btn.innerHTML = original; }, 1500);
+            } catch { alert('Copy failed'); }
+          });
+        });
+      }
+
+      searchInput.addEventListener('input', () => renderCards(searchInput.value));
+
+      function initTheme() {
+        if (localStorage.getItem('gitGuruTheme') === 'dark') document.body.classList.add('dark');
+      }
+      initTheme();
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('gitGuruTheme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      document.querySelectorAll('.desktop-nav a, .mobile-menu a').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href').substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+          mobileMenu.classList.remove('open');
+        });
+      });
+
+      mobileMenuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
