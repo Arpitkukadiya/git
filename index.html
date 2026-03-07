@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Git Guru · cheatsheet-by arpit</title>
+  <title>Git Guru · cheatsheet by arpit</title>
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    /* style.css — modern luxury git cheatsheet (fixed visibility & responsiveness) */
+    /* style.css — modern luxury git cheatsheet (fixed visibility & responsiveness) 
+       with advanced animations & perfect UX */
     * {
       margin: 0;
       padding: 0;
@@ -19,11 +20,11 @@
 
     /* ----- design tokens (luxury palette) ----- */
     :root {
-      --bg-main: #f8f5f2;        /* lighter soft sand for better contrast */
+      --bg-main: #f8f5f2;        /* lighter soft sand */
       --bg-header: #0f172a;       /* deep navy */
       --bg-card: #ffffff;
       --accent: #e06c13;           /* warm amber/gold */
-      --accent-strong: #d4af37;    /* richer gold for dark mode */
+      --accent-strong: #d4af37;    /* richer gold */
       --text-dark: #1e293b;
       --text-soft: #475569;
       --text-light: #f1f5f9;
@@ -32,7 +33,8 @@
       --font-serif: 'Playfair Display', serif;
       --font-sans: 'Inter', 'Montserrat', system-ui, sans-serif;
       --font-mono: 'Monaco', 'Fira Code', monospace;
-      --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      --transition-slow: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     body.dark {
@@ -52,11 +54,11 @@
       color: var(--text-dark);
       font-family: var(--font-sans);
       line-height: 1.5;
-      transition: var(--transition);
+      transition: background-color 0.5s ease, color 0.3s ease;
       min-height: 100vh;
     }
 
-    /* ----- TOP HEADER (perfectly visible) ----- */
+    /* ----- TOP HEADER (perfectly visible) with animations ----- */
     .top-header {
       background-color: var(--bg-header);
       color: var(--text-light);
@@ -70,6 +72,12 @@
       top: 0;
       z-index: 200;
       box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      transition: background-color 0.4s, box-shadow 0.3s;
+      animation: slideDown 0.6s ease-out;
+    }
+    @keyframes slideDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .logo-area h1 {
@@ -80,6 +88,11 @@
       letter-spacing: -0.02em;
       white-space: nowrap;
       text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      transition: var(--transition-bounce);
+    }
+    .logo-area h1:hover {
+      transform: scale(1.02) rotate(-0.5deg);
+      color: var(--accent-strong);
     }
 
     /* desktop horizontal menu */
@@ -97,16 +110,28 @@
       font-weight: 500;
       padding: 0.4rem 0;
       border-bottom: 2px solid transparent;
-      transition: var(--transition);
+      transition: var(--transition-slow);
       white-space: nowrap;
+      position: relative;
     }
-
+    .desktop-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+    .desktop-nav a:hover::after {
+      width: 100%;
+    }
     .desktop-nav a:hover {
-      border-bottom-color: var(--accent);
       color: var(--accent);
     }
 
-    /* header controls (search + theme + mobile toggle) */
+    /* header controls */
     .header-controls {
       display: flex;
       align-items: center;
@@ -117,7 +142,6 @@
       position: relative;
       min-width: 280px;
     }
-
     .search-wrapper i {
       position: absolute;
       left: 16px;
@@ -126,6 +150,11 @@
       color: var(--accent);
       font-size: 1rem;
       z-index: 2;
+      transition: transform 0.2s;
+    }
+    .search-wrapper:focus-within i {
+      transform: translateY(-50%) scale(1.1);
+      color: var(--accent-strong);
     }
 
     #searchInput {
@@ -138,18 +167,17 @@
       color: white;
       font-size: 1rem;
       outline: none;
-      transition: var(--transition);
+      transition: var(--transition-bounce);
     }
-
     #searchInput::placeholder {
       color: rgba(255,255,255,0.7);
       font-weight: 300;
     }
-
     #searchInput:focus {
       border-color: var(--accent);
       background: rgba(255,255,255,0.15);
       box-shadow: 0 0 0 4px rgba(224, 108, 19, 0.3);
+      transform: scale(1.02);
     }
 
     .theme-toggle {
@@ -165,14 +193,21 @@
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      transition: var(--transition);
+      transition: var(--transition-bounce);
       white-space: nowrap;
+      overflow: hidden;
     }
-
     .theme-toggle:hover {
       background: var(--accent);
       border-color: var(--accent);
       color: #0f172a;
+      transform: rotate(3deg) scale(1.05);
+    }
+    .theme-toggle i {
+      transition: transform 0.5s;
+    }
+    .theme-toggle:hover i {
+      transform: rotate(180deg);
     }
 
     /* mobile menu toggle */
@@ -187,6 +222,10 @@
       border-radius: 12px;
       cursor: pointer;
       line-height: 1;
+      transition: transform 0.2s;
+    }
+    .mobile-menu-toggle:hover {
+      transform: scale(1.1);
     }
 
     /* mobile dropdown menu */
@@ -198,32 +237,39 @@
       gap: 0.8rem;
       border-top: 1px solid var(--border-light);
       width: 100%;
+      animation: fadeIn 0.4s;
     }
-
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .mobile-menu a {
       color: var(--text-light);
       text-decoration: none;
       font-size: 1.1rem;
       padding: 0.6rem 0;
       border-bottom: 1px solid rgba(255,255,255,0.1);
+      transition: padding 0.2s, color 0.2s;
     }
-
-    .mobile-menu a:last-child {
-      border-bottom: none;
+    .mobile-menu a:hover {
+      color: var(--accent);
+      padding-left: 8px;
     }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu.open { display: flex; }
 
-    .mobile-menu.open {
-      display: flex;
-    }
-
-    /* --- MAIN CONTENT AREA --- */
+    /* --- MAIN CONTENT AREA with fade-up animation --- */
     .main-content {
       padding: 2.5rem 3rem;
       background: var(--bg-main);
-      transition: var(--transition);
+      transition: background-color 0.5s;
+      animation: contentFade 0.8s;
+    }
+    @keyframes contentFade {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
-    /* section grouping */
     .category-section {
       scroll-margin-top: 7rem;
       margin-bottom: 3.5rem;
@@ -238,28 +284,39 @@
       border-bottom: 2px solid var(--accent);
       padding-bottom: 0.5rem;
       display: inline-block;
+      transition: letter-spacing 0.3s;
+    }
+    .category-title:hover {
+      letter-spacing: 2px;
     }
 
-    /* command card grid */
+    /* cards grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
       gap: 1.8rem;
     }
 
-    /* --- LUXURY CARD DESIGN --- */
+    /* --- LUXURY CARD DESIGN with micro-interactions --- */
     .command-card {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: 32px;
       padding: 1.8rem 1.8rem 1.2rem 1.8rem;
       box-shadow: var(--shadow);
-      transition: var(--transition);
+      transition: var(--transition-bounce);
       backdrop-filter: blur(2px);
+      opacity: 0;
+      animation: cardAppear 0.6s forwards;
+      animation-delay: calc(0.03s * var(--i, 0));
+    }
+    @keyframes cardAppear {
+      0% { opacity: 0; transform: scale(0.95) translateY(30px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .command-card:hover {
-      transform: translateY(-8px);
+      transform: translateY(-8px) scale(1.02);
       box-shadow: 0 30px 50px -20px rgba(0,0,0,0.3), 0 0 0 1px var(--accent) inset;
     }
 
@@ -273,6 +330,10 @@
     .card-icon {
       font-size: 2rem;
       color: var(--accent);
+      transition: transform 0.4s;
+    }
+    .command-card:hover .card-icon {
+      transform: rotate(5deg) scale(1.1);
     }
 
     .command-name {
@@ -305,6 +366,10 @@
       color: #b9e6f0;
       word-break: break-word;
       box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+      transition: border-left-width 0.2s;
+    }
+    .command-card:hover .terminal-block {
+      border-left-width: 6px;
     }
 
     .copy-btn {
@@ -318,16 +383,19 @@
       font-size: 0.7rem;
       color: var(--accent);
       cursor: pointer;
-      transition: var(--transition);
+      transition: var(--transition-bounce);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       gap: 0.3rem;
     }
-
     .copy-btn:hover {
       background: var(--accent);
       color: #0f172a;
+      transform: scale(1.05);
+    }
+    .copy-btn:active {
+      transform: scale(0.95);
     }
 
     .how-it-works {
@@ -336,6 +404,10 @@
       padding: 1.2rem;
       margin: 1.2rem 0;
       border: 1px dashed var(--accent);
+      transition: background 0.3s;
+    }
+    .command-card:hover .how-it-works {
+      background: rgba(224, 108, 19, 0.15);
     }
 
     .how-title {
@@ -351,15 +423,18 @@
       list-style: none;
       margin-top: 0.8rem;
     }
-
     .situation-list li {
       display: flex;
       gap: 0.8rem;
       margin-bottom: 0.5rem;
       font-size: 0.94rem;
       color: var(--text-soft);
+      transition: transform 0.2s;
     }
-
+    .situation-list li:hover {
+      transform: translateX(6px);
+      color: var(--accent);
+    }
     .situation-list i {
       color: var(--accent);
       width: 20px;
@@ -371,9 +446,14 @@
       border-left: 2px solid #d97706;
       padding-left: 0.8rem;
       margin-top: 0.8rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
     }
 
-    /* search highlight */
     .highlight {
       background: var(--accent);
       color: #0f172a;
@@ -388,6 +468,12 @@
       padding: 4rem;
       color: var(--text-soft);
       font-size: 1.5rem;
+      animation: float 3s infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
     }
 
     footer {
@@ -397,112 +483,54 @@
       font-size: 0.9rem;
       border-top: 1px solid var(--border-light);
       padding-top: 2rem;
+      transition: color 0.2s;
     }
+    footer:hover { color: var(--accent); }
 
-    /* ---------- FULLY RESPONSIVE (perfect on all devices) ---------- */
+    /* ---------- FULLY RESPONSIVE ---------- */
     @media (max-width: 1100px) {
-      .desktop-nav {
-        display: none;
-      }
-      .mobile-menu-toggle {
-        display: block;
-      }
-      .top-header {
-        justify-content: space-between;
-      }
-      .header-controls {
-        margin-left: auto;
-      }
+      .desktop-nav { display: none; }
+      .mobile-menu-toggle { display: block; }
     }
-
     @media (max-width: 800px) {
-      .top-header {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 1rem;
-      }
-      .logo-area {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .logo-area h1 {
-        font-size: 1.8rem;
-      }
-      .header-controls {
-        width: 100%;
-        justify-content: space-between;
-        margin-left: 0;
-      }
-      .search-wrapper {
-        flex: 1;
-        min-width: 180px;
-      }
-      .main-content {
-        padding: 2rem 1.5rem;
-      }
+      .top-header { flex-direction: column; align-items: stretch; padding: 1rem; }
+      .logo-area { display: flex; justify-content: space-between; align-items: center; }
+      .logo-area h1 { font-size: 1.8rem; }
+      .header-controls { width: 100%; justify-content: space-between; margin-left: 0; }
+      .search-wrapper { flex: 1; min-width: 180px; }
+      .main-content { padding: 2rem 1.5rem; }
     }
-
     @media (max-width: 600px) {
-      .top-header {
-        padding: 0.8rem;
-      }
-      .logo-area h1 {
-        font-size: 1.6rem;
-      }
-      .search-wrapper {
-        min-width: 140px;
-      }
-      #searchInput {
-        padding: 0.6rem 1rem 0.6rem 2.8rem;
-        font-size: 0.9rem;
-      }
-      .theme-toggle {
-        padding: 0.5rem 1rem;
-      }
-      .theme-toggle span {
-        display: none;
-      }
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-      .command-card {
-        padding: 1.2rem;
-      }
+      .top-header { padding: 0.8rem; }
+      .logo-area h1 { font-size: 1.6rem; }
+      .search-wrapper { min-width: 140px; }
+      #searchInput { padding: 0.6rem 1rem 0.6rem 2.8rem; font-size: 0.9rem; }
+      .theme-toggle { padding: 0.5rem 1rem; }
+      .theme-toggle span { display: none; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .command-card { padding: 1.2rem; }
     }
-
     @media (max-width: 380px) {
-      .logo-area h1 {
-        font-size: 1.4rem;
-      }
-      .search-wrapper {
-        min-width: 120px;
-      }
-      .theme-toggle {
-        padding: 0.5rem 0.8rem;
-      }
+      .logo-area h1 { font-size: 1.4rem; }
+      .search-wrapper { min-width: 120px; }
     }
   </style>
 </head>
 <body>
-  <!-- TOP HEADER (perfectly visible on all devices) -->
   <header class="top-header">
     <div class="logo-area">
       <h1>Git Guru</h1>
       <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
     </div>
-
-    <!-- desktop horizontal menu -->
     <ul class="desktop-nav">
-      <li><a href="#getting-started">Getting Started</a></li>
-      <li><a href="#staging">Staging</a></li>
-      <li><a href="#branching">Branching</a></li>
-      <li><a href="#remotes">Remotes</a></li>
-      <li><a href="#logs">Logs</a></li>
-      <li><a href="#undo">Undo</a></li>
-      <li><a href="#advanced">Advanced</a></li>
+      <li><a href="#Repository Setup">Setup</a></li>
+      <li><a href="#Basic Workflow">Workflow</a></li>
+      <li><a href="#Commit Management">Commit</a></li>
+      <li><a href="#Branching">Branch</a></li>
+      <li><a href="#Merging">Merge</a></li>
+      <li><a href="#Remote">Remote</a></li>
+      <li><a href="#Logs">Logs</a></li>
     </ul>
-
     <div class="header-controls">
       <div class="search-wrapper">
         <i class="fas fa-search"></i>
@@ -513,511 +541,80 @@
         <span>Dark</span>
       </button>
     </div>
-
-    <!-- mobile dropdown menu -->
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#getting-started">👋 Getting Started</a>
-      <a href="#staging">📝 Staging & Committing</a>
-      <a href="#branching">🌿 Branching & Merging</a>
-      <a href="#remotes">☁️ GitHub & Remotes</a>
-      <a href="#logs">🕵️ Logs & Inspecting</a>
-      <a href="#undo">↩️ Undo & Fixes</a>
-      <a href="#advanced">⚡ Advanced Tricks</a>
+      <a href="#Repository Setup">⚙️ Setup</a>
+      <a href="#Basic Workflow">📋 Workflow</a>
+      <a href="#Commit Management">✅ Commit</a>
+      <a href="#Branching">🌿 Branch</a>
+      <a href="#Merging">🔄 Merge/Rebase</a>
+      <a href="#Remote">☁️ Remote</a>
+      <a href="#Logs">📊 Logs</a>
     </div>
   </header>
 
-  <!-- MAIN CONTENT AREA -->
-  <main class="main-content">
-    <div id="commandsContainer"></div>
-    <footer>
-      <p>✨ 90+ essential Git commands — curated for guru level ✨</p>
-    </footer>
-  </main>
+  <main class="main-content" id="commandsContainer"></main>
+  <footer>
+    <p>✨ 90+ essential Git commands — curated for guru level ✨</p>
+  </footer>
 
   <script>
     (function() {
-      // ---------- GIT COMMANDS DATA (full list) ----------
-   const commandsData = [
+      // ---------- FULL GIT COMMANDS with icons, howto, situations & warnings ----------
+      const commandsData = [
+        // Repository Setup
+        { category:"Repository Setup", icon:"⚙️", name:"git init", desc:"Initialize a new Git repository.", example:"git init", how:"Creates a hidden .git folder to start version control.", situations:["Starting a new project from scratch","Converting an existing project to Git"], warning:"" },
+        { category:"Repository Setup", icon:"⚙️", name:"git init --initial-branch=main", desc:"Set default branch to main.", example:"git init --initial-branch=main", how:"Avoids 'master' default, sets main immediately.", situations:["New repos wanting main as default"], warning:"" },
+        { category:"Repository Setup", icon:"📦", name:"git clone <url>", desc:"Clone remote repository.", example:"git clone https://github.com/user/repo.git", how:"Copies entire repo including history.", situations:["Contributing to existing projects","Getting a local copy"], warning:"" },
+        { category:"Repository Setup", icon:"📦", name:"git clone --depth 1 <url>", desc:"Shallow clone (latest only).", example:"git clone --depth 1 https://github.com/user/repo.git", how:"Fetches only the latest commit, saves bandwidth.", situations:["Large repos, need only latest snapshot"] },
+        { category:"Repository Setup", icon:"👤", name:"git config --global user.name", desc:"Set global username.", example:"git config --global user.name \"Arpit\"", how:"Sets the name attached to commits.", situations:["First-time setup","Changing identity"] },
+        { category:"Repository Setup", icon:"👤", name:"git config --global user.email", desc:"Set global email.", example:"git config --global user.email \"arpit@example.com\"", how:"Email attached to commits.", situations:["Linking commits to GitHub account"] },
+        { category:"Repository Setup", icon:"⚙️", name:"git config --list", desc:"View all Git config.", example:"git config --list", how:"Shows combined local and global settings.", situations:["Debugging Git setup"] },
+
+        // Basic Workflow
+        { category:"Basic Workflow", icon:"📊", name:"git status", desc:"Show working tree status.", example:"git status", how:"Displays staged, unstaged, untracked files.", situations:["Before committing","Checking what's changed"] },
+        { category:"Basic Workflow", icon:"📊", name:"git status -s", desc:"Short status.", example:"git status -s", how:"Compact view: M (modified), A (added), ?? (untracked).", situations:["Quick overview"] },
+        { category:"Basic Workflow", icon:"➕", name:"git add <file>", desc:"Stage specific file.", example:"git add index.html", how:"Moves file to staging area.", situations:["Selective staging"] },
+        { category:"Basic Workflow", icon:"➕", name:"git add .", desc:"Stage all changes (new/modified).", example:"git add .", how:"Adds everything except deletions not staged.", situations:["Quickly stage all"] },
+        { category:"Basic Workflow", icon:"➖", name:"git rm <file>", desc:"Remove file and stage deletion.", example:"git rm old.js", how:"Removes from working tree and stages deletion.", situations:["Delete file tracked by Git"] },
+        { category:"Basic Workflow", icon:"✏️", name:"git mv old new", desc:"Rename/move file.", example:"git mv main.js app.js", how:"Stages rename immediately.", situations:["Renaming files"] },
+
+        // Commit Management
+        { category:"Commit Management", icon:"✅", name:"git commit -m 'msg'", desc:"Commit staged changes.", example:"git commit -m \"fix navbar bug\"", how:"Creates a commit with message.", situations:["Saving work","Standard commit"] },
+        { category:"Commit Management", icon:"✅", name:"git commit -am 'msg'", desc:"Add tracked files and commit.", example:"git commit -am \"update readme\"", how:"Combines git add for tracked files + commit.", situations:["Fast commit (no new files)"] },
+        { category:"Commit Management", icon:"🔄", name:"git commit --amend", desc:"Edit last commit (message/files).", example:"git commit --amend -m \"better message\"", how:"Replaces the previous commit.", situations:["Forgot to include file","Typo in message"], warning:"Don't amend pushed commits!" },
+        { category:"Commit Management", icon:"📌", name:"git cherry-pick <hash>", desc:"Apply specific commit.", example:"git cherry-pick a1b2c3d", how:"Copies changes from another commit.", situations:["Port a fix to another branch"] },
+
+        // Branching
+        { category:"Branching", icon:"🌿", name:"git branch", desc:"List local branches.", example:"git branch", how:"* marks current branch.", situations:["See available branches"] },
+        { category:"Branching", icon:"🌿", name:"git branch <name>", desc:"Create new branch.", example:"git branch feature-x", how:"Creates branch at current commit.", situations:["Starting a feature"] },
+        { category:"Branching", icon:"🗑️", name:"git branch -d <branch>", desc:"Delete branch (safe).", example:"git branch -d old-feature", how:"Prevents deletion if unmerged.", situations:["Clean up merged branches"] },
+        { category:"Branching", icon:"🔥", name:"git branch -D <branch>", desc:"Force delete branch.", example:"git branch -D experimental", how:"Deletes even if not merged.", situations:["Throw away unmerged work"] },
+        { category:"Switching Branches", icon:"🔀", name:"git checkout <branch>", desc:"Switch branch.", example:"git checkout main", how:"Moves HEAD to that branch.", situations:["Navigating branches"] },
+        { category:"Switching Branches", icon:"🔀", name:"git checkout -b <branch>", desc:"Create + switch.", example:"git checkout -b hotfix", how:"Convenience shortcut.", situations:["Start and switch instantly"] },
+        { category:"Switching Branches", icon:"🔄", name:"git switch <branch>", desc:"Modern switch.", example:"git switch main", how:"Newer, safer than checkout.", situations:["Using Git 2.23+"] },
+
+        // Merging
+        { category:"Merging", icon:"🧩", name:"git merge <branch>", desc:"Merge branch into current.", example:"git merge feature-1", how:"Creates merge commit or fast-forward.", situations:["Integrating work"] },
+        { category:"Merging", icon:"🧩", name:"git merge --no-ff", desc:"Merge without fast-forward.", example:"git merge --no-ff feature", how:"Forces merge commit.", situations:["Preserving branch history"] },
+        { category:"Merging", icon:"♻️", name:"git rebase <branch>", desc:"Reapply commits on top.", example:"git rebase main", how:"Moves base of current branch.", situations:["Linear history","Before merging"], warning:"Never rebase shared branches." },
+        { category:"Merging", icon:"♻️", name:"git rebase -i HEAD~3", desc:"Interactive rebase last 3 commits.", example:"git rebase -i HEAD~3", how:"Squash, reword, drop commits.", situations:["Cleaning up local commits"] },
+
+        // Remote
+        { category:"Remote", icon:"☁️", name:"git remote -v", desc:"Show remotes.", example:"git remote -v", how:"Lists fetch/push URLs.", situations:["Verify remote origin"] },
+        { category:"Remote", icon:"➕", name:"git remote add origin <url>", desc:"Add remote.", example:"git remote add origin https://github.com/user/repo.git", how:"Links local to remote.", situations:["First push to GitHub"] },
+        { category:"Push Pull", icon:"⬆️", name:"git push origin main", desc:"Push branch to remote.", example:"git push origin main", how:"Uploads commits to remote.", situations:["Sharing work"] },
+        { category:"Push Pull", icon:"⬇️", name:"git pull", desc:"Fetch + merge.", example:"git pull", how:"Updates current branch from remote.", situations:["Get latest changes"] },
+        { category:"Push Pull", icon:"🔄", name:"git pull --rebase", desc:"Pull with rebase.", example:"git pull --rebase", how:"Applies local commits on top of remote.", situations:["Avoid merge commits"] },
+        { category:"Fetching", icon:"📥", name:"git fetch", desc:"Download objects/refs.", example:"git fetch", how:"Gets remote data without merging.", situations:["Review changes before merging"] },
+
+        // Logs & comparing
+        { category:"Logs", icon:"📜", name:"git log --oneline", desc:"Compact log.", example:"git log --oneline -5", how:"Shows short hash + message.", situations:["Quick history peek"] },
+        { category:"Logs", icon:"📊", name:"git log --graph", desc:"Graph with branches.", example:"git log --graph --oneline", how:"ASCII graph of commits.", situations:["Visualize branching"] },
+        { category:"Logs", icon:"📅", name:"git log --since='1 week ago'", desc:"Filter by time.", example:"git log --since='2 days ago'", how:"Show recent commits.", situations:["What changed recently"] },
+        { category:"Comparing", icon:"🔍", name:"git diff", desc:"Unstaged changes.", example:"git diff", how:"Shows differences not yet staged.", situations:["Review before adding"] },
+        { category:"Comparing", icon:"🔍", name:"git diff --staged", desc:"Staged changes.", example:"git diff --staged", how:"What will be committed.", situations:["Check final commit content"] }
+      ];
 
-/* =========================
-Repository Setup
-========================= */
-
-{
-id:1,
-category:"Repository Setup",
-command:"git init",
-description:"Initialize a new Git repository in the current directory."
-},
-
-{
-id:2,
-category:"Repository Setup",
-command:"git init --initial-branch=main",
-description:"Create a repository and set the default branch to main."
-},
-
-{
-id:3,
-category:"Repository Setup",
-command:"git clone <url>",
-description:"Clone an existing repository from a remote server."
-},
-
-{
-id:4,
-category:"Repository Setup",
-command:"git clone --depth 1 <url>",
-description:"Perform a shallow clone with limited commit history."
-},
-
-{
-id:5,
-category:"Repository Setup",
-command:"git config --global user.name",
-description:"Set the global Git username."
-},
-
-{
-id:6,
-category:"Repository Setup",
-command:"git config --global user.email",
-description:"Set the global Git email address."
-},
-
-{
-id:7,
-category:"Repository Setup",
-command:"git config --list",
-description:"View all Git configuration settings."
-},
-
-{
-id:8,
-category:"Repository Setup",
-command:"git config --global core.editor",
-description:"Set the default text editor for Git."
-},
-
-/* =========================
-Basic Workflow
-========================= */
-
-{
-id:9,
-category:"Basic Workflow",
-command:"git status",
-description:"Display the state of the working directory and staging area."
-},
-
-{
-id:10,
-category:"Basic Workflow",
-command:"git status -s",
-description:"Show a short summary of repository status."
-},
-
-{
-id:11,
-category:"Basic Workflow",
-command:"git add <file>",
-description:"Add a specific file to the staging area."
-},
-
-{
-id:12,
-category:"Basic Workflow",
-command:"git add .",
-description:"Add all modified and new files to the staging area."
-},
-
-{
-id:13,
-category:"Basic Workflow",
-command:"git add -A",
-description:"Stage all changes including deletions."
-},
-
-{
-id:14,
-category:"Basic Workflow",
-command:"git rm <file>",
-description:"Remove a file from the repository and working directory."
-},
-
-{
-id:15,
-category:"Basic Workflow",
-command:"git rm --cached <file>",
-description:"Remove file from Git but keep it locally."
-},
-
-{
-id:16,
-category:"Basic Workflow",
-command:"git mv old new",
-description:"Rename a file and stage the rename."
-},
-
-/* =========================
-Commit Management
-========================= */
-
-{
-id:17,
-category:"Commit Management",
-command:"git commit",
-description:"Create a commit from staged changes."
-},
-
-{
-id:18,
-category:"Commit Management",
-command:"git commit -m 'message'",
-description:"Commit changes with a message."
-},
-
-{
-id:19,
-category:"Commit Management",
-command:"git commit -am 'message'",
-description:"Add tracked files and commit them."
-},
-
-{
-id:20,
-category:"Commit Management",
-command:"git commit --amend",
-description:"Modify the last commit."
-},
-
-{
-id:21,
-category:"Commit Management",
-command:"git commit --amend --no-edit",
-description:"Update last commit without changing message."
-},
-
-{
-id:22,
-category:"Commit Management",
-command:"git commit --allow-empty",
-description:"Create an empty commit."
-},
-
-{
-id:23,
-category:"Commit Management",
-command:"git commit --verbose",
-description:"Show diff when committing."
-},
-
-/* =========================
-Branching
-========================= */
-
-{
-id:24,
-category:"Branching",
-command:"git branch",
-description:"List all local branches."
-},
-
-{
-id:25,
-category:"Branching",
-command:"git branch <name>",
-description:"Create a new branch."
-},
-
-{
-id:26,
-category:"Branching",
-command:"git branch -d <branch>",
-description:"Delete a branch safely."
-},
-
-{
-id:27,
-category:"Branching",
-command:"git branch -D <branch>",
-description:"Force delete a branch."
-},
-
-{
-id:28,
-category:"Branching",
-command:"git branch -m <newname>",
-description:"Rename the current branch."
-},
-
-{
-id:29,
-category:"Branching",
-command:"git branch -a",
-description:"List all branches including remote branches."
-},
-
-/* =========================
-Switching Branches
-========================= */
-
-{
-id:30,
-category:"Switching Branches",
-command:"git checkout <branch>",
-description:"Switch to another branch."
-},
-
-{
-id:31,
-category:"Switching Branches",
-command:"git checkout -b <branch>",
-description:"Create and switch to a new branch."
-},
-
-{
-id:32,
-category:"Switching Branches",
-command:"git checkout -- <file>",
-description:"Restore file from last commit."
-},
-
-{
-id:33,
-category:"Switching Branches",
-command:"git switch <branch>",
-description:"Modern command to switch branches."
-},
-
-{
-id:34,
-category:"Switching Branches",
-command:"git switch -c <branch>",
-description:"Create and switch branch (modern syntax)."
-},
-
-/* =========================
-Merging & Rebasing
-========================= */
-
-{
-id:35,
-category:"Merging",
-command:"git merge <branch>",
-description:"Merge another branch into current branch."
-},
-
-{
-id:36,
-category:"Merging",
-command:"git merge --no-ff",
-description:"Force merge commit even if fast-forward possible."
-},
-
-{
-id:37,
-category:"Merging",
-command:"git rebase <branch>",
-description:"Reapply commits on top of another branch."
-},
-
-{
-id:38,
-category:"Merging",
-command:"git rebase -i HEAD~3",
-description:"Interactive rebase for editing commits."
-},
-
-{
-id:39,
-category:"Merging",
-command:"git cherry-pick <commit>",
-description:"Apply specific commit to current branch."
-},
-
-/* =========================
-Remote Repository
-========================= */
-
-{
-id:40,
-category:"Remote",
-command:"git remote -v",
-description:"Show remote repository URLs."
-},
-
-{
-id:41,
-category:"Remote",
-command:"git remote add origin <url>",
-description:"Add remote repository."
-},
-
-{
-id:42,
-category:"Remote",
-command:"git remote remove origin",
-description:"Remove remote repository."
-},
-
-{
-id:43,
-category:"Remote",
-command:"git remote rename origin upstream",
-description:"Rename remote repository."
-},
-
-/* =========================
-Push & Pull
-========================= */
-
-{
-id:44,
-category:"Push Pull",
-command:"git push",
-description:"Push commits to remote repository."
-},
-
-{
-id:45,
-category:"Push Pull",
-command:"git push origin main",
-description:"Push specific branch."
-},
-
-{
-id:46,
-category:"Push Pull",
-command:"git push -u origin main",
-description:"Push and set upstream."
-},
-
-{
-id:47,
-category:"Push Pull",
-command:"git push --force",
-description:"Force push changes."
-},
-
-{
-id:48,
-category:"Push Pull",
-command:"git pull",
-description:"Fetch and merge changes."
-},
-
-{
-id:49,
-category:"Push Pull",
-command:"git pull --rebase",
-description:"Pull changes with rebase."
-},
-
-/* =========================
-Fetching
-========================= */
-
-{
-id:50,
-category:"Fetching",
-command:"git fetch",
-description:"Download changes without merging."
-},
-
-{
-id:51,
-category:"Fetching",
-command:"git fetch --all",
-description:"Fetch from all remotes."
-},
-
-{
-id:52,
-category:"Fetching",
-command:"git fetch --prune",
-description:"Remove deleted remote branches."
-},
-
-/* =========================
-Logs
-========================= */
-
-{
-id:53,
-category:"Logs",
-command:"git log",
-description:"Show commit history."
-},
-
-{
-id:54,
-category:"Logs",
-command:"git log --oneline",
-description:"Compact commit history."
-},
-
-{
-id:55,
-category:"Logs",
-command:"git log --graph",
-description:"Graph view of commits."
-},
-
-{
-id:56,
-category:"Logs",
-command:"git log --author='name'",
-description:"Filter commits by author."
-},
-
-{
-id:57,
-category:"Logs",
-command:"git log --since='1 week ago'",
-description:"Filter commits by time."
-},
-
-{
-id:58,
-category:"Logs",
-command:"git log -p",
-description:"Show commit patch."
-},
-
-{
-id:59,
-category:"Logs",
-command:"git show <commit>",
-description:"Show commit details."
-},
-
-/* =========================
-Comparing
-========================= */
-
-{
-id:60,
-category:"Comparing",
-command:"git diff",
-description:"Show differences between files."
-},
-
-{
-id:61,
-category:"Comparing",
-command:"git diff --staged",
-description:"Compare staged changes."
-},
-
-{
-id:62,
-category:"Comparing",
-command:"git diff HEAD",
-description:"Compare working directory with last commit."
-}
-
-]
       const container = document.getElementById('commandsContainer');
       const searchInput = document.getElementById('searchInput');
       const themeToggle = document.getElementById('themeToggle');
@@ -1034,17 +631,9 @@ description:"Compare working directory with last commit."
           return acc;
         }, {});
 
-        const categoryTitles = {
-          'getting-started': '👋 Getting Started',
-          'staging': '📝 Staging & Committing',
-          'branching': '🌿 Branching & Merging',
-          'remotes': '☁️ GitHub & Remotes',
-          'logs': '🕵️ Logs & Inspecting',
-          'undo': '↩️ Undo & Fixes',
-          'advanced': '⚡ Advanced Tricks'
-        };
-
         let html = '';
+        let cardIndex = 0;
+
         for (let [cat, cmds] of Object.entries(grouped)) {
           const filteredCmds = cmds.filter(c => 
             c.name.toLowerCase().includes(filterLower) ||
@@ -1054,7 +643,7 @@ description:"Compare working directory with last commit."
           if (filterLower && filteredCmds.length === 0) continue;
 
           html += `<section id="${cat}" class="category-section">`;
-          html += `<h2 class="category-title">${categoryTitles[cat] || cat}</h2>`;
+          html += `<h2 class="category-title">${cat}</h2>`;
           html += `<div class="cards-grid">`;
 
           filteredCmds.forEach(cmd => {
@@ -1064,32 +653,26 @@ description:"Compare working directory with last commit."
               nameDisplay = cmd.name.replace(regex, '<span class="highlight">$1</span>');
             }
 
-            html += `<div class="command-card">
-              <div class="card-header">
-                <span class="card-icon">${cmd.icon}</span>
-                <span class="command-name">${nameDisplay}</span>
-              </div>
-              <div class="command-desc">${cmd.desc}</div>
-              <div class="terminal-block">
-                <code>${cmd.example}</code>
-                <button class="copy-btn" data-copy="${cmd.example.replace(/"/g, '&quot;')}"><i class="fa-regular fa-copy"></i> copy</button>
-              </div>
-              <div class="how-it-works">
-                <div class="how-title"><i class="fas fa-link"></i> How it works:</div>
-                <div>${cmd.how}</div>
-              </div>
-              <ul class="situation-list">
-                ${cmd.situations.map(s => `<li><i class="fas fa-circle-check"></i> ${s}</li>`).join('')}
-              </ul>
-              ${cmd.warning ? `<div class="warning"><i class="fas fa-exclamation-triangle"></i> ${cmd.warning}</div>` : ''}
-            </div>`;
+            html += `<div class="command-card" style="--i: ${cardIndex % 10};">`;
+            html += `<div class="card-header"><span class="card-icon">${cmd.icon || '⚡'}</span>`;
+            html += `<span class="command-name">${nameDisplay}</span></div>`;
+            html += `<div class="command-desc">${cmd.desc}</div>`;
+            html += `<div class="terminal-block"><code>${cmd.example}</code>`;
+            html += `<button class="copy-btn" data-copy="${cmd.example.replace(/"/g, '&quot;')}"><i class="fa-regular fa-copy"></i> copy</button></div>`;
+            html += `<div class="how-it-works"><div class="how-title"><i class="fas fa-link"></i> How it works:</div><div>${cmd.how}</div></div>`;
+            if (cmd.situations && cmd.situations.length) {
+              html += `<ul class="situation-list">${cmd.situations.map(s => `<li><i class="fas fa-circle-check"></i> ${s}</li>`).join('')}</ul>`;
+            }
+            if (cmd.warning) html += `<div class="warning"><i class="fas fa-exclamation-triangle"></i> ${cmd.warning}</div>`;
+            html += `</div>`;
+            cardIndex++;
           });
 
           html += `</div></section>`;
         }
 
         if (html === '') {
-          html = `<div class="no-results"><i class="fa-regular fa-face-frown"></i> No commands found — try a different keyword</div>`;
+          html = `<div class="no-results"><i class="fa-regular fa-face-frown"></i> No commands — try again</div>`;
         }
         container.innerHTML = html;
 
@@ -1118,6 +701,7 @@ description:"Compare working directory with last commit."
         localStorage.setItem('gitGuruTheme', document.body.classList.contains('dark') ? 'dark' : 'light');
       });
 
+      // smooth scroll for anchors
       document.querySelectorAll('.desktop-nav a, .mobile-menu a').forEach(link => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
