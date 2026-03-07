@@ -537,584 +537,487 @@
   <script>
     (function() {
       // ---------- GIT COMMANDS DATA (full list) ----------
-    const commandsData = [
+   const commandsData = [
 
-/* 👋 Getting Started */
+/* =========================
+Repository Setup
+========================= */
 
 {
-category: "getting-started",
-icon: "👋",
-name: "git init",
-desc: "Initialize a new Git repository.",
-example: "git init",
-how: "Creates a .git folder so Git starts tracking the project.",
-situations: [
-"👉 Use when starting a new project.",
-"👉 First step before any Git command."
-],
-warning: null
+id:1,
+category:"Repository Setup",
+command:"git init",
+description:"Initialize a new Git repository in the current directory."
 },
 
 {
-category: "getting-started",
-icon: "👋",
-name: "git init --initial-branch=main",
-desc: "Initialize repository with main branch.",
-example: "git init --initial-branch=main",
-how: "Creates repository and sets default branch to main.",
-situations: [
-"👉 When you want default branch name as main."
-],
-warning: null
+id:2,
+category:"Repository Setup",
+command:"git init --initial-branch=main",
+description:"Create a repository and set the default branch to main."
 },
 
 {
-category: "getting-started",
-icon: "👋",
-name: "git clone",
-desc: "Clone an existing repository.",
-example: "git clone https://github.com/user/repo.git",
-how: "Downloads repository with full commit history.",
-situations: [
-"👉 Contribute to existing project.",
-"👉 Copy repository locally."
-],
-warning: null
+id:3,
+category:"Repository Setup",
+command:"git clone <url>",
+description:"Clone an existing repository from a remote server."
 },
 
 {
-category: "getting-started",
-icon: "👋",
-name: "git clone --depth 1",
-desc: "Clone repository with limited history.",
-example: "git clone --depth 1 https://github.com/user/repo.git",
-how: "Downloads only latest commit.",
-situations: [
-"👉 Faster cloning for large repositories."
-],
-warning: null
+id:4,
+category:"Repository Setup",
+command:"git clone --depth 1 <url>",
+description:"Perform a shallow clone with limited commit history."
 },
 
 {
-category: "getting-started",
-icon: "👋",
-name: "git config --global user.name",
-desc: "Set global Git username.",
-example: "git config --global user.name 'Arpit'",
-how: "Sets username used in commits.",
-situations: [
-"👉 Configure Git after installation."
-],
-warning: null
+id:5,
+category:"Repository Setup",
+command:"git config --global user.name",
+description:"Set the global Git username."
 },
 
 {
-category: "getting-started",
-icon: "👋",
-name: "git config --global user.email",
-desc: "Set global Git email.",
-example: "git config --global user.email 'arpit@email.com'",
-how: "Email appears in commit history.",
-situations: [
-"👉 Must match GitHub email."
-],
-warning: null
+id:6,
+category:"Repository Setup",
+command:"git config --global user.email",
+description:"Set the global Git email address."
 },
 
 {
-category: "getting-started",
-icon: "👋",
-name: "git config --list",
-desc: "View Git configuration.",
-example: "git config --list",
-how: "Displays all configured Git settings.",
-situations: [
-"👉 Debug configuration issues."
-],
-warning: null
+id:7,
+category:"Repository Setup",
+command:"git config --list",
+description:"View all Git configuration settings."
 },
 
 {
-category: "getting-started",
-icon: "👋",
-name: "git config --global core.editor",
-desc: "Set default Git editor.",
-example: "git config --global core.editor 'code --wait'",
-how: "Sets default editor used in commit messages.",
-situations: [
-"👉 Use VS Code or other editor."
-],
-warning: null
+id:8,
+category:"Repository Setup",
+command:"git config --global core.editor",
+description:"Set the default text editor for Git."
 },
 
-/* 📝 Staging */
+/* =========================
+Basic Workflow
+========================= */
 
 {
-category: "staging",
-icon: "📝",
-name: "git status",
-desc: "Show working directory status.",
-example: "git status",
-how: "Displays tracked and untracked changes.",
-situations: [
-"👉 Check project state before committing."
-],
-warning: null
+id:9,
+category:"Basic Workflow",
+command:"git status",
+description:"Display the state of the working directory and staging area."
 },
 
 {
-category: "staging",
-icon: "📝",
-name: "git status -s",
-desc: "Short format status.",
-example: "git status -s",
-how: "Compact output showing file changes.",
-situations: [
-"👉 Quick overview."
-],
-warning: null
+id:10,
+category:"Basic Workflow",
+command:"git status -s",
+description:"Show a short summary of repository status."
 },
 
 {
-category: "staging",
-icon: "📝",
-name: "git add",
-desc: "Stage specific file.",
-example: "git add index.html",
-how: "Adds file to staging area.",
-situations: [
-"👉 Commit specific changes."
-],
-warning: null
+id:11,
+category:"Basic Workflow",
+command:"git add <file>",
+description:"Add a specific file to the staging area."
 },
 
 {
-category: "staging",
-icon: "📝",
-name: "git add .",
-desc: "Stage all files in directory.",
-example: "git add .",
-how: "Adds all changed files.",
-situations: [
-"👉 Quick batch commit."
-],
-warning: "🚫 Avoid if sensitive files exist."
+id:12,
+category:"Basic Workflow",
+command:"git add .",
+description:"Add all modified and new files to the staging area."
 },
 
 {
-category: "staging",
-icon: "📝",
-name: "git add -A",
-desc: "Stage all changes including deletions.",
-example: "git add -A",
-how: "Adds new, modified and deleted files.",
-situations: [
-"👉 Full project update."
-],
-warning: null
+id:13,
+category:"Basic Workflow",
+command:"git add -A",
+description:"Stage all changes including deletions."
 },
 
 {
-category: "staging",
-icon: "📝",
-name: "git rm",
-desc: "Remove tracked file.",
-example: "git rm old.js",
-how: "Deletes file and stages deletion.",
-situations: [
-"👉 Remove unwanted file."
-],
-warning: "🚫 File removed permanently."
+id:14,
+category:"Basic Workflow",
+command:"git rm <file>",
+description:"Remove a file from the repository and working directory."
 },
 
 {
-category: "staging",
-icon: "📝",
-name: "git rm --cached",
-desc: "Untrack file but keep locally.",
-example: "git rm --cached .env",
-how: "Stops Git tracking file.",
-situations: [
-"👉 Remove secrets from repo."
-],
-warning: null
+id:15,
+category:"Basic Workflow",
+command:"git rm --cached <file>",
+description:"Remove file from Git but keep it locally."
 },
 
 {
-category: "staging",
-icon: "📝",
-name: "git mv",
-desc: "Rename file.",
-example: "git mv old.js new.js",
-how: "Renames file and stages change.",
-situations: [
-"👉 Rename project files."
-],
-warning: null
+id:16,
+category:"Basic Workflow",
+command:"git mv old new",
+description:"Rename a file and stage the rename."
 },
 
-/* 💾 Commit */
+/* =========================
+Commit Management
+========================= */
 
 {
-category: "commit",
-icon: "💾",
-name: "git commit",
-desc: "Create commit.",
-example: "git commit",
-how: "Opens editor for commit message.",
-situations: [
-"👉 Save staged changes."
-],
-warning: null
+id:17,
+category:"Commit Management",
+command:"git commit",
+description:"Create a commit from staged changes."
 },
 
 {
-category: "commit",
-icon: "💾",
-name: "git commit -m",
-desc: "Commit with message.",
-example: "git commit -m 'fix bug'",
-how: "Creates commit with inline message.",
-situations: [
-"👉 Most common commit method."
-],
-warning: null
+id:18,
+category:"Commit Management",
+command:"git commit -m 'message'",
+description:"Commit changes with a message."
 },
 
 {
-category: "commit",
-icon: "💾",
-name: "git commit -am",
-desc: "Add and commit tracked files.",
-example: "git commit -am 'update feature'",
-how: "Stages modified files automatically.",
-situations: [
-"👉 Quick commit."
-],
-warning: "🚫 Does not include new files."
+id:19,
+category:"Commit Management",
+command:"git commit -am 'message'",
+description:"Add tracked files and commit them."
 },
 
 {
-category: "commit",
-icon: "💾",
-name: "git commit --amend",
-desc: "Modify last commit.",
-example: "git commit --amend",
-how: "Edits previous commit.",
-situations: [
-"👉 Fix commit message."
-],
-warning: "🚫 Avoid after pushing."
+id:20,
+category:"Commit Management",
+command:"git commit --amend",
+description:"Modify the last commit."
 },
 
 {
-category: "commit",
-icon: "💾",
-name: "git commit --allow-empty",
-desc: "Create empty commit.",
-example: "git commit --allow-empty -m 'trigger pipeline'",
-how: "Creates commit without changes.",
-situations: [
-"👉 Trigger CI/CD."
-],
-warning: null
+id:21,
+category:"Commit Management",
+command:"git commit --amend --no-edit",
+description:"Update last commit without changing message."
 },
 
 {
-category: "commit",
-icon: "💾",
-name: "git commit --verbose",
-desc: "Show diff in commit editor.",
-example: "git commit --verbose",
-how: "Displays changes while writing commit message.",
-situations: [
-"👉 Review before committing."
-],
-warning: null
-},
-
-/* 🌿 Branching */
-
-{
-category: "branching",
-icon: "🌿",
-name: "git branch",
-desc: "List branches.",
-example: "git branch",
-how: "Shows all local branches.",
-situations: [
-"👉 Check active branch."
-],
-warning: null
+id:22,
+category:"Commit Management",
+command:"git commit --allow-empty",
+description:"Create an empty commit."
 },
 
 {
-category: "branching",
-icon: "🌿",
-name: "git branch feature",
-desc: "Create branch.",
-example: "git branch feature",
-how: "Creates new branch pointer.",
-situations: [
-"👉 Start new feature."
-],
-warning: null
+id:23,
+category:"Commit Management",
+command:"git commit --verbose",
+description:"Show diff when committing."
+},
+
+/* =========================
+Branching
+========================= */
+
+{
+id:24,
+category:"Branching",
+command:"git branch",
+description:"List all local branches."
 },
 
 {
-category: "branching",
-icon: "🌿",
-name: "git branch -d",
-desc: "Delete branch.",
-example: "git branch -d feature",
-how: "Deletes merged branch.",
-situations: [
-"👉 Clean project branches."
-],
-warning: null
+id:25,
+category:"Branching",
+command:"git branch <name>",
+description:"Create a new branch."
 },
 
 {
-category: "branching",
-icon: "🌿",
-name: "git branch -D",
-desc: "Force delete branch.",
-example: "git branch -D feature",
-how: "Deletes branch without merge check.",
-situations: [
-"👉 Remove broken branch."
-],
-warning: "🚫 Data loss possible."
+id:26,
+category:"Branching",
+command:"git branch -d <branch>",
+description:"Delete a branch safely."
 },
 
 {
-category: "branching",
-icon: "🌿",
-name: "git branch -m",
-desc: "Rename branch.",
-example: "git branch -m old new",
-how: "Changes branch name.",
-situations: [
-"👉 Fix naming mistakes."
-],
-warning: null
-},
-
-/* ☁️ Remote */
-
-{
-category: "remote",
-icon: "☁️",
-name: "git remote -v",
-desc: "View remote repositories.",
-example: "git remote -v",
-how: "Displays remote URLs.",
-situations: [
-"👉 Verify remote repo."
-],
-warning: null
+id:27,
+category:"Branching",
+command:"git branch -D <branch>",
+description:"Force delete a branch."
 },
 
 {
-category: "remote",
-icon: "☁️",
-name: "git remote add origin",
-desc: "Add remote repository.",
-example: "git remote add origin https://github.com/user/repo.git",
-how: "Links local repo to GitHub.",
-situations: [
-"👉 After git init."
-],
-warning: null
+id:28,
+category:"Branching",
+command:"git branch -m <newname>",
+description:"Rename the current branch."
 },
 
 {
-category: "remote",
-icon: "☁️",
-name: "git push",
-desc: "Push commits.",
-example: "git push origin main",
-how: "Uploads commits to remote.",
-situations: [
-"👉 Share work."
-],
-warning: null
+id:29,
+category:"Branching",
+command:"git branch -a",
+description:"List all branches including remote branches."
+},
+
+/* =========================
+Switching Branches
+========================= */
+
+{
+id:30,
+category:"Switching Branches",
+command:"git checkout <branch>",
+description:"Switch to another branch."
 },
 
 {
-category: "remote",
-icon: "☁️",
-name: "git push -u origin main",
-desc: "Push and set upstream.",
-example: "git push -u origin main",
-how: "Sets default push branch.",
-situations: [
-"👉 First push."
-],
-warning: null
+id:31,
+category:"Switching Branches",
+command:"git checkout -b <branch>",
+description:"Create and switch to a new branch."
 },
 
 {
-category: "remote",
-icon: "☁️",
-name: "git pull",
-desc: "Fetch and merge remote changes.",
-example: "git pull origin main",
-how: "Downloads and merges updates.",
-situations: [
-"👉 Update local project."
-],
-warning: null
+id:32,
+category:"Switching Branches",
+command:"git checkout -- <file>",
+description:"Restore file from last commit."
 },
 
 {
-category: "remote",
-icon: "☁️",
-name: "git fetch",
-desc: "Fetch remote changes without merge.",
-example: "git fetch origin",
-how: "Downloads objects only.",
-situations: [
-"👉 Inspect before merging."
-],
-warning: null
-},
-
-/* 🔍 Logs */
-
-{
-category: "logs",
-icon: "🔍",
-name: "git log",
-desc: "Show commit history.",
-example: "git log",
-how: "Displays commit history.",
-situations: [
-"👉 Review project history."
-],
-warning: null
+id:33,
+category:"Switching Branches",
+command:"git switch <branch>",
+description:"Modern command to switch branches."
 },
 
 {
-category: "logs",
-icon: "🔍",
-name: "git log --oneline",
-desc: "Compact commit history.",
-example: "git log --oneline",
-how: "Shows one commit per line.",
-situations: [
-"👉 Quick overview."
-],
-warning: null
+id:34,
+category:"Switching Branches",
+command:"git switch -c <branch>",
+description:"Create and switch branch (modern syntax)."
+},
+
+/* =========================
+Merging & Rebasing
+========================= */
+
+{
+id:35,
+category:"Merging",
+command:"git merge <branch>",
+description:"Merge another branch into current branch."
 },
 
 {
-category: "logs",
-icon: "🔍",
-name: "git diff",
-desc: "Show file differences.",
-example: "git diff",
-how: "Displays line-by-line changes.",
-situations: [
-"👉 Review modifications."
-],
-warning: null
+id:36,
+category:"Merging",
+command:"git merge --no-ff",
+description:"Force merge commit even if fast-forward possible."
 },
 
 {
-category: "logs",
-icon: "🔍",
-name: "git show",
-desc: "Show commit details.",
-example: "git show 7a3b4c",
-how: "Displays commit + changes.",
-situations: [
-"👉 Inspect commit."
-],
-warning: null
+id:37,
+category:"Merging",
+command:"git rebase <branch>",
+description:"Reapply commits on top of another branch."
 },
 
 {
-category: "logs",
-icon: "🔍",
-name: "git blame",
-desc: "Show line author.",
-example: "git blame index.js",
-how: "Displays who changed each line.",
-situations: [
-"👉 Find bug author."
-],
-warning: null
-},
-
-/* ⚡ Advanced */
-
-{
-category: "advanced",
-icon: "⚡",
-name: "git stash",
-desc: "Temporarily save changes.",
-example: "git stash",
-how: "Stores changes without committing.",
-situations: [
-"👉 Switch branch quickly."
-],
-warning: null
+id:38,
+category:"Merging",
+command:"git rebase -i HEAD~3",
+description:"Interactive rebase for editing commits."
 },
 
 {
-category: "advanced",
-icon: "⚡",
-name: "git stash pop",
-desc: "Apply and remove stash.",
-example: "git stash pop",
-how: "Restores latest stash.",
-situations: [
-"👉 Continue previous work."
-],
-warning: null
+id:39,
+category:"Merging",
+command:"git cherry-pick <commit>",
+description:"Apply specific commit to current branch."
+},
+
+/* =========================
+Remote Repository
+========================= */
+
+{
+id:40,
+category:"Remote",
+command:"git remote -v",
+description:"Show remote repository URLs."
 },
 
 {
-category: "advanced",
-icon: "⚡",
-name: "git cherry-pick",
-desc: "Apply specific commit.",
-example: "git cherry-pick abc123",
-how: "Copies commit from another branch.",
-situations: [
-"👉 Apply hotfix."
-],
-warning: null
+id:41,
+category:"Remote",
+command:"git remote add origin <url>",
+description:"Add remote repository."
 },
 
 {
-category: "advanced",
-icon: "⚡",
-name: "git rebase",
-desc: "Reapply commits.",
-example: "git rebase main",
-how: "Moves commits to new base.",
-situations: [
-"👉 Clean history."
-],
-warning: "🚫 Avoid on shared branches."
+id:42,
+category:"Remote",
+command:"git remote remove origin",
+description:"Remove remote repository."
 },
 
 {
-category: "advanced",
-icon: "⚡",
-name: "git reflog",
-desc: "Show HEAD movement.",
-example: "git reflog",
-how: "Tracks branch updates.",
-situations: [
-"👉 Recover lost commits."
-],
-warning: null
+id:43,
+category:"Remote",
+command:"git remote rename origin upstream",
+description:"Rename remote repository."
+},
+
+/* =========================
+Push & Pull
+========================= */
+
+{
+id:44,
+category:"Push Pull",
+command:"git push",
+description:"Push commits to remote repository."
+},
+
+{
+id:45,
+category:"Push Pull",
+command:"git push origin main",
+description:"Push specific branch."
+},
+
+{
+id:46,
+category:"Push Pull",
+command:"git push -u origin main",
+description:"Push and set upstream."
+},
+
+{
+id:47,
+category:"Push Pull",
+command:"git push --force",
+description:"Force push changes."
+},
+
+{
+id:48,
+category:"Push Pull",
+command:"git pull",
+description:"Fetch and merge changes."
+},
+
+{
+id:49,
+category:"Push Pull",
+command:"git pull --rebase",
+description:"Pull changes with rebase."
+},
+
+/* =========================
+Fetching
+========================= */
+
+{
+id:50,
+category:"Fetching",
+command:"git fetch",
+description:"Download changes without merging."
+},
+
+{
+id:51,
+category:"Fetching",
+command:"git fetch --all",
+description:"Fetch from all remotes."
+},
+
+{
+id:52,
+category:"Fetching",
+command:"git fetch --prune",
+description:"Remove deleted remote branches."
+},
+
+/* =========================
+Logs
+========================= */
+
+{
+id:53,
+category:"Logs",
+command:"git log",
+description:"Show commit history."
+},
+
+{
+id:54,
+category:"Logs",
+command:"git log --oneline",
+description:"Compact commit history."
+},
+
+{
+id:55,
+category:"Logs",
+command:"git log --graph",
+description:"Graph view of commits."
+},
+
+{
+id:56,
+category:"Logs",
+command:"git log --author='name'",
+description:"Filter commits by author."
+},
+
+{
+id:57,
+category:"Logs",
+command:"git log --since='1 week ago'",
+description:"Filter commits by time."
+},
+
+{
+id:58,
+category:"Logs",
+command:"git log -p",
+description:"Show commit patch."
+},
+
+{
+id:59,
+category:"Logs",
+command:"git show <commit>",
+description:"Show commit details."
+},
+
+/* =========================
+Comparing
+========================= */
+
+{
+id:60,
+category:"Comparing",
+command:"git diff",
+description:"Show differences between files."
+},
+
+{
+id:61,
+category:"Comparing",
+command:"git diff --staged",
+description:"Compare staged changes."
+},
+
+{
+id:62,
+category:"Comparing",
+command:"git diff HEAD",
+description:"Compare working directory with last commit."
 }
 
-];
+]
       const container = document.getElementById('commandsContainer');
       const searchInput = document.getElementById('searchInput');
       const themeToggle = document.getElementById('themeToggle');
